@@ -1,0 +1,28 @@
+[project]
+name = "sw-agent"  # Cambiado de "miagente" a "sw-agent"
+version = "0.1.0"
+description = "ReAct-based AI coding assistant with Ollama"
+readme = "README.md"
+requires-python = ">=3.11"  # Cambiado de 3.12 a 3.11 (más compatible)
+dependencies = [
+    "ollama>=0.6.1",
+    "pathspec>=1.0.4",
+    "prompt-toolkit>=3.0.52",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "rich>=15.0.0",
+    # "ipykernel>=7.2.0",  # Comentado, no es necesario
+    # "ipython>=9.12.0",   # Comentado, no es necesario
+    # "pydantic>=2.13.1",  # Comentado, no es necesario
+    # "sqlalchemy>=2.0.49", # Comentado, no es necesario (usamos sqlite3)
+]
+
+[project.scripts]
+sw-agent = "sw_agent.main:main"  # Cambiado de "miagente" a "sw-agent"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sw_agent"]  
